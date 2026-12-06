@@ -117,6 +117,48 @@ footer{text-align:center;padding-top:110px;padding-bottom:40px}
 footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ===== Portfolio additions: compact skills, records and side detail drawer ===== */
+.about-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.about-actions .btn{font-size:.78rem;padding:12px 22px}
+.dark-lead{color:#25252b!important}
+.skill-list{max-width:900px}
+.skill-item{padding:17px 0;gap:20px}
+.skill-item>.num{font-size:1rem;min-width:32px}
+.skill-open{border:0;background:transparent;color:#17171b;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;cursor:pointer;font-family:inherit}
+.skill-open h3{font-size:clamp(.95rem,1.45vw,1.25rem);font-weight:600}
+.skill-open p{font-size:clamp(.78rem,1.05vw,.92rem);line-height:1.45;margin-top:3px;max-width:55rem;opacity:.72}
+.open-hint{white-space:nowrap;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.skill-open:hover .open-hint{opacity:1}
+.portfolio-records{padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(70px,9vw,120px)}
+.portfolio-records h2{font-size:clamp(2.8rem,9vw,112px)}
+.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1150px;margin:42px auto 0}
+.record-card{border:1px solid rgba(215,226,234,.22);border-radius:18px;overflow:hidden;background:rgba(20,20,24,.06);padding:0;text-align:left;color:inherit;cursor:pointer;font-family:inherit;min-width:0;transition:transform .2s,border-color .2s}
+#certificates .record-card{background:#f1f0ed;color:#17171b;border-color:rgba(0,0,0,.12)}
+.record-card:hover{transform:translateY(-4px);border-color:#b600a8}
+.record-thumb{width:100%;aspect-ratio:4/3;display:block;object-fit:cover;background:linear-gradient(135deg,#29202e,#69416c 55%,#c16a3c)}
+.record-thumb.placeholder{display:grid;place-items:center;color:#fff;font-size:2.5rem}
+.record-meta{display:block;padding:14px 15px 17px}
+.record-meta strong{display:block;font-size:1rem;font-weight:500;line-height:1.35}
+.record-meta small{display:block;margin-top:6px;opacity:.68;font-size:.8rem}
+.record-empty{max-width:700px;margin:28px auto 0;text-align:center;opacity:.65;font-weight:300}
+.show-more{display:block;margin:28px auto 0}
+.detail-drawer{position:fixed;inset:0 0 0 auto;margin:0 0 0 auto;width:min(520px,94vw);height:100dvh;max-height:none;border:0;border-left:1px solid rgba(255,255,255,.15);border-radius:0;background:#111116;color:#e8edf2;text-align:left;overflow-y:auto;transform:translateX(100%);transition:transform .28s ease}
+.detail-drawer[open]{transform:translateX(0)}
+.detail-drawer::backdrop{background:rgba(0,0,0,.66)}
+.drawer-inner{padding:38px 28px 48px;position:relative;min-height:100%}
+.drawer-close{position:absolute;right:22px;top:18px;border:1px solid #59606b;background:transparent;color:#fff;border-radius:50%;width:38px;height:38px;font-size:1.5rem;cursor:pointer}
+.drawer-kicker{font-size:.72rem;letter-spacing:.18em;color:#d18bd1;margin:30px 0 12px}
+.detail-drawer h2{font-size:clamp(1.8rem,5vw,2.8rem);text-align:left;line-height:1.12;overflow-wrap:anywhere}
+.drawer-date{margin-top:12px;color:#c4a5c7;font-size:.9rem}
+.drawer-body{margin-top:24px;line-height:1.75;font-weight:300;white-space:pre-line;color:#d6dce3}
+.drawer-body p{margin:0 0 14px}
+.drawer-media{display:grid;gap:12px;margin-top:24px}
+.drawer-media img{width:100%;height:auto;border-radius:12px;display:block}
+.drawer-media a{color:#e9b6ee;text-decoration:underline}
+@media(max-width:760px){.record-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.record-meta{padding:11px}.record-meta strong{font-size:.9rem}.skill-item{gap:12px}.open-hint{font-size:.65rem}}
+@media(max-width:480px){.record-grid{grid-template-columns:1fr}.record-thumb{aspect-ratio:16/9}.drawer-inner{padding:32px 20px}}
+
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -125,7 +167,7 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 
 <header class="hero">
   <nav class="pad fade" style="--y:-20px" aria-label="Main">
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="certificates.html">Certificates</a><a href="achievements.html">Achievements</a><a href="#experience">Experience</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#achievements">Achievements</a><a href="#experience">Experience</a><a href="#photos">My Photos</a><a href="#contact">Contact</a>
   </nav>
   <div class="title-wrap"><h1 class="hero-heading fade" style="--y:40px;--d:.15s">Hi, i&rsquo;m abidur</h1></div>
   <div class="portrait fade" style="--d:.6s"><div class="magnet" id="magnet">
@@ -167,18 +209,29 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
     <div class="fade" style="--d:.1s"><b>8th</b><span>of 42 debate teams</span></div>
     <div class="fade" style="--d:.2s"><b>2028</b><span>Expected graduation</span></div>
   </div>
-  <a class="btn btn-fill" href="#contact">Contact Me</a>
+  <div class="about-actions"><a class="btn btn-fill" href="#contact">Contact Me</a><a class="btn btn-ghost" href="cv.pdf" target="_blank" rel="noopener">CV of Abidur Rahman</a></div>
 </section>
 
 <section class="light pad" id="skills">
   <h2>Skills</h2>
-  <ol class="list">
-    <li class="item fade"><span class="num">01</span><div><h3>Laboratory Techniques</h3><p>Solution preparation, pH measurement and buffer preparation, practised in undergraduate lab sessions. Benedict&rsquo;s test for reducing sugars.</p></div></li>
-    <li class="item fade" style="--d:.1s"><span class="num">02</span><div><h3>Lab Report Writing</h3><p>Reports that document experimental procedures, observations and results.</p></div></li>
-    <li class="item fade" style="--d:.2s"><span class="num">03</span><div><h3>Microsoft Word</h3><p>Basic to intermediate. Formatting, page layout, tables, images, headers and footers, page numbering, columns, styles and automatic table of contents.</p></div></li>
-    <li class="item fade" style="--d:.3s"><span class="num">04</span><div><h3>Excel &amp; PowerPoint</h3><p>Basic. Data entry, cell formatting, SUM, AVERAGE, MIN and MAX. Slides with themes, layouts, images, SmartArt, transparency, transitions and animations. Also file management and general computer use.</p></div></li>
-    <li class="item fade" style="--d:.4s"><span class="num">05</span><div><h3>Communication &amp; Teamwork</h3><p>English group presentation, team debating, coordination through student clubs, participant engagement and departmental representation.</p></div></li>
+  <p class="lead dark-lead">Select a skill to explore how I have developed it, the context in which I have practised it, and supporting evidence.</p>
+  <ol class="list skill-list">
+    <li class="item skill-item fade"><span class="num">01</span><button class="skill-open" data-skill="0"><span><h3>Laboratory Techniques</h3><p>Solution preparation, pH measurement, buffer preparation and Benedict&rsquo;s test practised in undergraduate lab sessions.</p></span><span class="open-hint">Explore ↗</span></button></li>
+    <li class="item skill-item fade"><span class="num">02</span><button class="skill-open" data-skill="1"><span><h3>Lab Report Writing</h3><p>Documenting experimental procedures, observations, results and scientific interpretation in practical reports.</p></span><span class="open-hint">Explore ↗</span></button></li>
+    <li class="item skill-item fade"><span class="num">03</span><button class="skill-open" data-skill="2"><span><h3>Microsoft Word</h3><p>Document formatting, page layout, tables, images, Styles and automatic Table of Contents.</p></span><span class="open-hint">Explore ↗</span></button></li>
+    <li class="item skill-item fade"><span class="num">04</span><button class="skill-open" data-skill="3"><span><h3>Excel &amp; PowerPoint</h3><p>Data entry, cell formatting, common formulas, presentation layouts, SmartArt and transitions.</p></span><span class="open-hint">Explore ↗</span></button></li>
+    <li class="item skill-item fade"><span class="num">05</span><button class="skill-open" data-skill="4"><span><h3>Communication &amp; Teamwork</h3><p>Group presentations, debating, student-club coordination, participant engagement and departmental representation.</p></span><span class="open-hint">Explore ↗</span></button></li>
   </ol>
+</section>
+
+<section class="light pad portfolio-records" id="certificates">
+  <h2>Certificates</h2><p class="lead dark-lead">Selected certificates, with the award date and further details available on selection.</p>
+  <div class="record-grid" id="certificateGrid"></div><p class="record-empty" id="certificateEmpty">Certificates will appear here as they are added.</p>
+</section>
+
+<section class="dark-sheet pad portfolio-records" id="achievements">
+  <h2 class="hero-heading">Achievements</h2><p class="lead">A visual record of milestones, events and accomplishments.</p>
+  <div class="record-grid" id="achievementGrid"></div><p class="record-empty" id="achievementEmpty">Achievement photos and details will appear here as they are added.</p>
 </section>
 
 <section class="dark-sheet pad" id="experience">
@@ -216,6 +269,7 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
   <p class="lead">Moments I have captured through my own lens.</p>
   <div class="gallery" id="gallery"></div>
   <div class="empty" id="empty">New photos are coming soon.</div>
+  <button class="btn btn-ghost show-more" id="showMore" hidden>Show More</button>
   <div class="owner" id="owner" hidden></div>
 </section>
 
@@ -247,6 +301,7 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 </main>
 
 <dialog id="viewer"><img alt=""><p></p><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
+<dialog id="detailDrawer" class="detail-drawer"><div class="drawer-inner"><button class="drawer-close" type="button" aria-label="Close details">×</button><p class="drawer-kicker" id="drawerKicker">DETAIL</p><h2 id="drawerTitle"></h2><p class="drawer-date" id="drawerDate"></p><div class="drawer-body" id="drawerBody"></div><div class="drawer-media" id="drawerMedia"></div></div></dialog>
 
 <script>
 /* ===== MY PHOTOS =====
@@ -257,6 +312,43 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 const PHOTOS = [];
 const REPO = "";        // only needed with a custom domain, e.g. "username/repository"
 const BRANCH = "main";
+
+// EDITING GUIDE: add or update items in SKILL_DETAILS, CERTIFICATES and ACHIEVEMENTS below.
+// Put supporting files in skill-media/, certificates/ and achievements/ folders in the repository.
+const SKILL_DETAILS = [
+ {title:"Laboratory Techniques", how:"Developed through undergraduate practical laboratory sessions in Biochemistry and Molecular Biology.", where:"Gopalganj Science and Technology University (GSTU), Department of Biochemistry and Molecular Biology.", details:"Practised solution preparation, pH measurement, buffer preparation and Benedict’s test for reducing sugars. Add the exact practical date, course title and your role when updating this entry.", media:[]},
+ {title:"Lab Report Writing", how:"Developed by preparing reports after practical laboratory work.", where:"Undergraduate laboratory coursework at GSTU.", details:"Focus areas include recording objectives, materials, procedures, observations, results and discussion. Add a sample report PDF or relevant lab document when available.", media:[]},
+ {title:"Microsoft Word", how:"Developed through self-practice and academic document preparation.", where:"Independent practice and university assignments.", details:"Formatting, page layout, tables, images, headers and footers, page numbering, Styles and automatic Table of Contents. Add a course certificate or sample document if available.", media:[]},
+ {title:"Excel & PowerPoint", how:"Developed through self-practice and academic presentations.", where:"Independent practice and university coursework.", details:"Excel: data entry, formatting, SUM, AVERAGE, MIN and MAX. PowerPoint: themes, layouts, images, SmartArt, transparency, transitions and animations. Add evidence or project files when available.", media:[]},
+ {title:"Communication & Teamwork", how:"Developed through group presentations, debating, student-club activities and event representation.", where:"GSTU academic and extracurricular activities.", details:"Experience includes a five-member English presentation, debating activities, coordination and participant engagement as a departmental ambassador. Add event photos or certificates as supporting evidence.", media:[]}
+];
+const CERTIFICATES = [
+ // Example: {title:"Certificate title", date:"DD Month YYYY", details:"What it was for and what you learned.", issuer:"Issuing organisation", media:["certificates/example.jpg"]}
+];
+const ACHIEVEMENTS = [
+ // Example: {title:"Achievement title", date:"DD Month YYYY", details:"What happened, your role and why it matters.", media:["achievements/example.jpg"]}
+];
+function openDetail(kind,title,date,details,media){
+ const d=document.getElementById('detailDrawer');
+ document.getElementById('drawerKicker').textContent=kind.toUpperCase();
+ document.getElementById('drawerTitle').textContent=title;
+ document.getElementById('drawerDate').textContent=date||'';
+ const body=document.getElementById('drawerBody'); body.textContent=details||'Details will be added soon.';
+ const area=document.getElementById('drawerMedia'); area.replaceChildren();
+ (media||[]).forEach(src=>{const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener';a.textContent='Open supporting file';const ext=src.split('.').pop().toLowerCase();if(['jpg','jpeg','png','webp','gif'].includes(ext)){const img=document.createElement('img');img.src=src;img.alt=title+' supporting evidence';area.append(img);}else area.append(a);});
+ d.showModal();
+}
+function renderRecords(items,gridId,emptyId,kind){
+ const grid=document.getElementById(gridId),empty=document.getElementById(emptyId);grid.replaceChildren();empty.hidden=items.length>0;
+ items.forEach(item=>{const b=document.createElement('button');b.className='record-card';b.type='button';
+ if(item.media&&item.media.length&&/\.(jpg|jpeg|png|webp|gif)$/i.test(item.media[0])){const img=document.createElement('img');img.className='record-thumb';img.src=item.media[0];img.alt=item.title;b.append(img);}else{const ph=document.createElement('span');ph.className='record-thumb placeholder';ph.textContent=kind==='Certificate'?'✧':'★';b.append(ph);}
+ const meta=document.createElement('span');meta.className='record-meta';const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.date||'Date to be added';meta.append(strong,small);b.append(meta);b.addEventListener('click',()=>openDetail(kind,item.title,item.date,item.details,item.media));grid.append(b);});
+}
+renderRecords(CERTIFICATES,'certificateGrid','certificateEmpty','Certificate');
+renderRecords(ACHIEVEMENTS,'achievementGrid','achievementEmpty','Achievement');
+document.querySelectorAll('.skill-open').forEach(btn=>btn.addEventListener('click',()=>{const x=SKILL_DETAILS[Number(btn.dataset.skill)];openDetail('Skill',x.title,'',`How I developed it:\n${x.how}\n\nWhere I developed it:\n${x.where}\n\nDetails:\n${x.details}`,x.media);}));
+document.querySelector('.drawer-close').addEventListener('click',()=>document.getElementById('detailDrawer').close());
+document.getElementById('detailDrawer').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
 
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -328,6 +420,7 @@ if (!still && matchMedia('(hover: hover)').matches) addEventListener('mousemove'
 
 // gallery
 const viewer = $('#viewer'), shown = new Set();
+let photoCount=0, expandedPhotos=false; const showMoreButton=$('#showMore');
 viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 function caption(name) {
   const c = name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
@@ -342,10 +435,13 @@ function addPhoto(src, text, key) {
   b.append(img);
   if (text) { const s = document.createElement('span'); s.textContent = text; b.append(s); }
   b.onclick = () => { viewer.querySelector('img').src = src; viewer.querySelector('img').alt = img.alt; viewer.querySelector('p').textContent = text; viewer.showModal(); };
+  photoCount++; if(photoCount>8 && !expandedPhotos) b.hidden=true;
   $('#gallery').append(b);
   $('#empty').hidden = true;
+  showMoreButton.hidden = photoCount<=8 || expandedPhotos;
 }
 PHOTOS.forEach(p => addPhoto(p.src, p.caption || '', p.src.split('/').pop()));
+showMoreButton.addEventListener('click',()=>{expandedPhotos=true;document.querySelectorAll('#gallery .shot[hidden]').forEach(el=>el.hidden=false);showMoreButton.hidden=true;});
 
 function repoName() {
   if (REPO) return REPO;
