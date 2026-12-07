@@ -32,8 +32,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #BE4C00;outline-offset:4p
 
 /* hero */
 .hero{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;position:relative;overflow-x:clip;padding-top:clamp(72px,8vw,108px)}
-nav{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;padding:16px clamp(20px,3vw,40px);font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(.8rem,1.6vw,1.4rem);position:fixed;top:0;left:0;right:0;width:100%;z-index:1000;background:rgba(12,12,12,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(215,226,234,.12)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px clamp(16px,3vw,34px);font-weight:500;text-transform:uppercase;letter-spacing:.045em;font-size:clamp(.68rem,.9vw,.88rem);position:fixed;top:0;left:0;right:0;width:100%;min-height:62px;z-index:1000;background:rgba(12,12,12,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(215,226,234,.12)}
+.nav-brand{display:flex;align-items:center;flex:0 0 auto;margin-right:10px}.nav-brand img{display:block;width:42px;height:42px;object-fit:contain;border-radius:9px}.nav-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px clamp(10px,1.45vw,22px)}
 nav a{transition:opacity .2s}nav a:hover{opacity:.7}
+.nav-links a{white-space:nowrap}
 .title-wrap{overflow:hidden;margin-top:clamp(12px,2vw,28px);text-align:center}
 h1{white-space:nowrap;font-size:12.4vw;line-height:1.12;display:block}
 .portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:10;width:min(520px,44vw,62svh);pointer-events:none}
@@ -43,7 +45,7 @@ h1{white-space:nowrap;font-size:12.4vw;line-height:1.12;display:block}
 .hero-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:clamp(28px,3vw,40px);position:relative;z-index:20}
 .tagline{font-weight:300;text-transform:uppercase;letter-spacing:.04em;line-height:1.35;font-size:clamp(.75rem,1.4vw,1.5rem);max-width:clamp(180px,22vw,320px)}
 @media(max-width:700px){
- nav{justify-content:center;gap:7px 13px;padding:12px 14px;font-size:clamp(.65rem,2.2vw,.82rem)}
+ nav{gap:8px;padding:7px 10px;min-height:58px}.nav-brand{margin-right:2px}.nav-brand img{width:34px;height:34px}.nav-links{gap:6px 10px;font-size:.66rem;letter-spacing:.02em}
  .hero{padding-top:82px}
  h1{margin-top:2svh}
  .portrait{width:min(94vw,54svh);bottom:100px}
@@ -66,7 +68,7 @@ h1{white-space:nowrap;font-size:12.4vw;line-height:1.12;display:block}
 .d1{top:4%;left:3%}.d2{bottom:5%;left:7%}.d3{top:4%;right:3%}.d4{bottom:5%;right:7%}
 .reveal{font-weight:500;line-height:1.7;max-width:600px;font-size:clamp(1rem,2vw,1.35rem);margin-top:clamp(40px,5vw,64px);position:relative;z-index:2}
 .js .reveal .c{opacity:.2}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,48px);margin:56px 0;position:relative;z-index:2}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,48px);margin:56px 0;position:relative;z-index:2}
 .facts b{display:block;font-size:clamp(1.8rem,5vw,3.8rem);font-weight:900;line-height:1.1}
 .facts span{font-size:clamp(.7rem,1.2vw,.95rem);font-weight:300;text-transform:uppercase;opacity:.7}
 
@@ -173,8 +175,9 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 <main>
 
 <header class="hero">
-  <nav class="pad fade" style="--y:-20px" aria-label="Main">
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#achievements">Achievements</a><a href="#experience">Experience</a><a href="#photos">My Photos</a><a href="#contact">Contact</a>
+  <nav class="fade" style="--y:-20px" aria-label="Main">
+    <a class="nav-brand" href="index.html" aria-label="Abidur Rahman home"><img src="My-personal-logo.png" alt="Abidur Rahman logo"></a>
+    <div class="nav-links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#achievements">Achievements</a><a href="#experience">Experience</a><a href="personal.html">Know More</a><a href="#contact">Contact</a></div>
   </nav>
   <div class="title-wrap"><h1 class="hero-heading fade" style="--y:40px;--d:.15s">Hi, i&rsquo;m abidur</h1></div>
   <div class="portrait fade" style="--d:.6s"><div class="magnet" id="magnet">
@@ -213,7 +216,6 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
   <p class="reveal" id="reveal">I am a motivated undergraduate student of Biochemistry and Molecular Biology at Gopalganj Science and Technology University. I am seeking entry-level opportunities to develop my professional, communication and technical skills. I am eager to apply what I learn, contribute to a team, and learn from experienced people.</p>
   <div class="facts">
     <div class="fade"><b>3.48</b><span>CGPA out of 4.00</span></div>
-    <div class="fade" style="--d:.1s"><b>8th</b><span>of 42 debate teams</span></div>
     <div class="fade" style="--d:.2s"><b>2028</b><span>Expected graduation</span></div>
   </div>
   <div class="about-actions"><a class="btn btn-fill" href="#contact">Contact Me</a><a class="btn btn-ghost" href="cv.pdf" target="_blank" rel="noopener">CV of Abidur Rahman</a></div>
@@ -270,14 +272,6 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
   </div>
 </section>
 
-<section class="section pad" id="photos">
-  <h2 class="hero-heading fade">My Photos</h2>
-  <p class="lead">Moments I have captured through my own lens.</p>
-  <div class="gallery" id="gallery"></div>
-  <div class="empty" id="empty">New photos are coming soon.</div>
-  <button class="btn btn-ghost show-more" id="showMore" hidden>Show More</button>
-  <div class="owner" id="owner" hidden></div>
-</section>
 
 <section class="light pad" style="margin-top:60px">
   <h2>Journey</h2>
@@ -306,19 +300,9 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 </footer>
 </main>
 
-<dialog id="viewer"><img alt=""><p></p><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
 <dialog id="detailDrawer" class="detail-drawer"><div class="drawer-inner"><button class="drawer-close" type="button" aria-label="Close details">×</button><p class="drawer-kicker" id="drawerKicker">DETAIL</p><h2 id="drawerTitle"></h2><p class="drawer-date" id="drawerDate"></p><div class="drawer-body" id="drawerBody"></div><div class="drawer-media" id="drawerMedia"></div></div></dialog>
 
 <script>
-/* ===== MY PHOTOS =====
-   Easiest way: put image files in a folder called "photos" in your GitHub repository.
-   On GitHub Pages they show up automatically.
-   Optional: you can also list files here, for example
-   { src: "photos/river.jpg", caption: "Evening by the river" }                      */
-const PHOTOS = [];
-const REPO = "";        // only needed with a custom domain, e.g. "username/repository"
-const BRANCH = "main";
-
 // EDITING GUIDE: add or update items in SKILL_DETAILS, CERTIFICATES and ACHIEVEMENTS below.
 // Put supporting files in skill-media/, certificates/ and achievements/ folders in the repository.
 const SKILL_DETAILS = [
@@ -356,7 +340,7 @@ function renderRecords(items,gridId,emptyId,kind,initialLimit=Infinity,moreButto
  if(index>=initialLimit)b.hidden=true;
  if(item.media&&item.media.length&&/\.pdf$/i.test(item.media[0])){const frame=document.createElement('iframe');frame.className='record-pdf-preview';frame.src=item.media[0]+'#page=1&toolbar=0&navpanes=0&view=FitH';frame.title=item.title+' — first-page certificate preview';frame.loading='lazy';frame.tabIndex=-1;b.append(frame);}else if(item.media&&item.media.length&&/\.(jpg|jpeg|png|webp|gif)$/i.test(item.media[0])){const img=document.createElement('img');img.className='record-thumb';img.src=item.media[0];img.alt=item.title;b.append(img);}else{const ph=document.createElement('span');ph.className='record-thumb placeholder';ph.textContent=kind==='Certificate'?'✧':'★';b.append(ph);}
  const meta=document.createElement('span');meta.className='record-meta';const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.date||'Date to be added';meta.append(strong,small);b.append(meta);b.addEventListener('click',()=>openDetail(kind,item.title,item.date,(item.issuer?'Issuing organization: '+item.issuer+'\\n\\n':'')+(item.details||''),item.media));grid.append(b);});
- if(moreButtonId){const more=document.getElementById(moreButtonId);more.hidden=items.length<=initialLimit;more.addEventListener('click',()=>{grid.querySelectorAll('.record-card[hidden]').forEach(card=>card.hidden=false);more.hidden=true;});}
+ if(moreButtonId){const more=document.getElementById(moreButtonId);let expanded=false;more.hidden=items.length<=initialLimit;more.textContent='Show More';more.addEventListener('click',()=>{expanded=!expanded;grid.querySelectorAll('.record-card').forEach((card,index)=>{card.hidden=!expanded && index>=initialLimit;});more.textContent=expanded?'Show Less':'Show More';if(!expanded)grid.scrollIntoView({behavior:'smooth',block:'start'});});}
 }
 renderRecords(CERTIFICATES,'certificateGrid','certificateEmpty','Certificate',6,'certificateShowMore');
 renderRecords(ACHIEVEMENTS,'achievementGrid','achievementEmpty','Achievement');
@@ -432,52 +416,6 @@ if (!still && matchMedia('(hover: hover)').matches) addEventListener('mousemove'
   mag.style.transform = on ? `translate3d(${dx / 14}px,${Math.max(0, dy / 20)}px,0)` : 'none';
 });
 
-// gallery
-const viewer = $('#viewer'), shown = new Set();
-let photoCount=0, expandedPhotos=false; const showMoreButton=$('#showMore');
-viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
-function caption(name) {
-  const c = name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
-  return /^(img|dsc|pxl|screenshot|photo)\b|\d{4,}/i.test(c) ? '' : c;
-}
-function addPhoto(src, text, key) {
-  if (shown.has(key)) return;
-  shown.add(key);
-  const b = document.createElement('button'); b.className = 'shot';
-  const img = new Image(); img.loading = 'lazy'; img.alt = text || 'Photo by Abidur Rahman'; img.src = src;
-  img.onerror = () => { b.remove(); if (!$('.shot')) $('#empty').hidden = false; };
-  b.append(img);
-  if (text) { const s = document.createElement('span'); s.textContent = text; b.append(s); }
-  b.onclick = () => { viewer.querySelector('img').src = src; viewer.querySelector('img').alt = img.alt; viewer.querySelector('p').textContent = text; viewer.showModal(); };
-  photoCount++; if(photoCount>8 && !expandedPhotos) b.hidden=true;
-  $('#gallery').append(b);
-  $('#empty').hidden = true;
-  showMoreButton.hidden = photoCount<=8 || expandedPhotos;
-}
-PHOTOS.forEach(p => addPhoto(p.src, p.caption || '', p.src.split('/').pop()));
-showMoreButton.addEventListener('click',()=>{expandedPhotos=true;document.querySelectorAll('#gallery .shot[hidden]').forEach(el=>el.hidden=false);showMoreButton.hidden=true;});
-
-function repoName() {
-  if (REPO) return REPO;
-  if (!location.hostname.endsWith('.github.io')) return '';
-  const owner = location.hostname.split('.')[0];
-  const first = location.pathname.split('/')[1] || '';
-  return owner + '/' + (first && !first.includes('.html') ? first : location.hostname);
-}
-const repo = repoName();
-if (repo) fetch(`https://api.github.com/repos/${repo}/contents/photos?ref=${BRANCH}`)
-  .then(r => r.ok ? r.json() : [])
-  .then(files => files.filter(f => f.type === 'file' && /\.(jpe?g|png|webp|gif|avif)$/i.test(f.name))
-    .forEach(f => addPhoto(f.download_url, caption(f.name), f.name)))
-  .catch(() => {});
-
-// upload panel: add ?edit to the end of your site address to see it
-if (new URLSearchParams(location.search).has('edit')) {
-  const box = $('#owner'); box.hidden = false;
-  box.innerHTML = repo
-    ? `<strong>Add your photos</strong><br>Sign in to GitHub, drag your pictures in, then press &ldquo;Commit changes&rdquo;. Refresh this page after a minute.<br><a class="btn btn-fill" target="_blank" rel="noopener" href="https://github.com/${repo}/upload/${BRANCH}/photos">Upload Photos</a>`
-    : `<strong>Add your photos</strong><br>The upload button appears once this page is live on GitHub Pages.`;
-}
 </script>
 </body>
 </html>
