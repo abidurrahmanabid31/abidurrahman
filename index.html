@@ -31,8 +31,8 @@ h2{font-size:clamp(3rem,12vw,160px);text-align:center}
 a:focus-visible,button:focus-visible{outline:3px solid #BE4C00;outline-offset:4px}
 
 /* hero */
-.hero{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;position:relative;overflow-x:clip}
-nav{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;padding-top:clamp(24px,3vw,32px);font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(.8rem,1.6vw,1.4rem);position:relative;z-index:20}
+.hero{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;position:relative;overflow-x:clip;padding-top:clamp(72px,8vw,108px)}
+nav{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;padding:16px clamp(20px,3vw,40px);font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(.8rem,1.6vw,1.4rem);position:fixed;top:0;left:0;right:0;width:100%;z-index:1000;background:rgba(12,12,12,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(215,226,234,.12)}
 nav a{transition:opacity .2s}nav a:hover{opacity:.7}
 .title-wrap{overflow:hidden;margin-top:clamp(12px,2vw,28px);text-align:center}
 h1{white-space:nowrap;font-size:12.4vw;line-height:1.12;display:block}
@@ -43,6 +43,8 @@ h1{white-space:nowrap;font-size:12.4vw;line-height:1.12;display:block}
 .hero-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:clamp(28px,3vw,40px);position:relative;z-index:20}
 .tagline{font-weight:300;text-transform:uppercase;letter-spacing:.04em;line-height:1.35;font-size:clamp(.75rem,1.4vw,1.5rem);max-width:clamp(180px,22vw,320px)}
 @media(max-width:700px){
+ nav{justify-content:center;gap:7px 13px;padding:12px 14px;font-size:clamp(.65rem,2.2vw,.82rem)}
+ .hero{padding-top:82px}
  h1{margin-top:2svh}
  .portrait{width:min(94vw,54svh);bottom:100px}
  .hero-bottom{padding-bottom:24px}
@@ -231,7 +233,7 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 
 <section class="light pad portfolio-records" id="certificates">
   <h2>Certificates</h2><p class="lead dark-lead">Selected certificates, with the award date and further details available on selection.</p>
-  <div class="record-grid" id="certificateGrid"></div><p class="record-empty" id="certificateEmpty">Certificates will appear here as they are added.</p>
+  <div class="record-grid" id="certificateGrid"></div><p class="record-empty" id="certificateEmpty">Certificates will appear here as they are added.</p><button class="btn btn-ghost show-more" id="certificateShowMore" hidden>Show More</button>
 </section>
 
 <section class="dark-sheet pad portfolio-records" id="achievements">
@@ -261,7 +263,6 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
     <div class="slot"><article class="card" style="--i:2">
       <div class="card-top"><span class="num">03</span><div><small>Recognition</small><h3>Achievements &amp; training</h3></div></div>
       <div class="tiles">
-        <div class="box"><strong>8th of 42 teams</strong><p>Freshers&rsquo; Debating Competition 2025, reaching the quarterfinals.</p></div>
         <div class="box"><strong>Treasure Hunt Finalist</strong><p>Qualified for the final round among 40 teams, GSTU Science Club.</p></div>
         <div class="box"><strong>Computer &amp; MS Office</strong><p>Basic training, SOS Youth Village-cum-Training Centre, Bagerhat. 25 December 2022.</p></div>
       </div>
@@ -349,13 +350,15 @@ function openDetail(kind,title,date,details,media){
  (media||[]).forEach(src=>{const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener';a.textContent=/\.pdf$/i.test(src)?'Open original certificate (PDF)':'Open supporting file';a.className='pdf-open-link';const ext=src.split('.').pop().toLowerCase();if(ext==='pdf'){const frame=document.createElement('iframe');frame.className='drawer-pdf-preview';frame.src=src+'#page=1&toolbar=0&navpanes=0&view=FitH';frame.title=title+' — certificate preview';area.append(frame,a);}else if(['jpg','jpeg','png','webp','gif'].includes(ext)){const img=document.createElement('img');img.src=src;img.alt=title+' supporting evidence';area.append(img,a);}else area.append(a);});
  d.showModal();
 }
-function renderRecords(items,gridId,emptyId,kind){
+function renderRecords(items,gridId,emptyId,kind,initialLimit=Infinity,moreButtonId=null){
  const grid=document.getElementById(gridId),empty=document.getElementById(emptyId);grid.replaceChildren();empty.hidden=items.length>0;
- items.forEach(item=>{const b=document.createElement('button');b.className='record-card';b.type='button';
+ items.forEach((item,index)=>{const b=document.createElement('button');b.className='record-card';b.type='button';
+ if(index>=initialLimit)b.hidden=true;
  if(item.media&&item.media.length&&/\.pdf$/i.test(item.media[0])){const frame=document.createElement('iframe');frame.className='record-pdf-preview';frame.src=item.media[0]+'#page=1&toolbar=0&navpanes=0&view=FitH';frame.title=item.title+' — first-page certificate preview';frame.loading='lazy';frame.tabIndex=-1;b.append(frame);}else if(item.media&&item.media.length&&/\.(jpg|jpeg|png|webp|gif)$/i.test(item.media[0])){const img=document.createElement('img');img.className='record-thumb';img.src=item.media[0];img.alt=item.title;b.append(img);}else{const ph=document.createElement('span');ph.className='record-thumb placeholder';ph.textContent=kind==='Certificate'?'✧':'★';b.append(ph);}
- const meta=document.createElement('span');meta.className='record-meta';const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.date||'Date to be added';meta.append(strong,small);b.append(meta);b.addEventListener('click',()=>openDetail(kind,item.title,item.date,(item.issuer?'Issuing organization: '+item.issuer+'\n\n':'')+(item.details||''),item.media));grid.append(b);});
+ const meta=document.createElement('span');meta.className='record-meta';const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.date||'Date to be added';meta.append(strong,small);b.append(meta);b.addEventListener('click',()=>openDetail(kind,item.title,item.date,(item.issuer?'Issuing organization: '+item.issuer+'\\n\\n':'')+(item.details||''),item.media));grid.append(b);});
+ if(moreButtonId){const more=document.getElementById(moreButtonId);more.hidden=items.length<=initialLimit;more.addEventListener('click',()=>{grid.querySelectorAll('.record-card[hidden]').forEach(card=>card.hidden=false);more.hidden=true;});}
 }
-renderRecords(CERTIFICATES,'certificateGrid','certificateEmpty','Certificate');
+renderRecords(CERTIFICATES,'certificateGrid','certificateEmpty','Certificate',6,'certificateShowMore');
 renderRecords(ACHIEVEMENTS,'achievementGrid','achievementEmpty','Achievement');
 document.querySelectorAll('.skill-open').forEach(btn=>btn.addEventListener('click',()=>{const x=SKILL_DETAILS[Number(btn.dataset.skill)];openDetail('Skill',x.title,'',`How I developed it:\n${x.how}\n\nWhere I developed it:\n${x.where}\n\nDetails:\n${x.details}`,x.media);}));
 document.querySelector('.drawer-close').addEventListener('click',()=>document.getElementById('detailDrawer').close());
