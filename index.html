@@ -43,7 +43,7 @@ h1{white-space:nowrap;font-size:12.4vw;line-height:1.12;display:block}
 .magnet{will-change:transform}
 .portrait img{-webkit-mask-image:linear-gradient(#000 68%,transparent 97%);mask-image:linear-gradient(#000 68%,transparent 97%);display:block;width:100%;height:auto;filter:drop-shadow(0 -1px 10px rgba(182,0,168,.35));}
 .hero-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:clamp(28px,3vw,40px);position:relative;z-index:20}
-.tagline{font-weight:300;text-transform:uppercase;letter-spacing:.04em;line-height:1.35;font-size:clamp(.75rem,1.4vw,1.5rem);max-width:clamp(180px,22vw,320px)}
+.tagline{font-weight:300;text-transform:uppercase;letter-spacing:.035em;line-height:1.3;font-size:clamp(.62rem,.92vw,.92rem);max-width:clamp(160px,19vw,260px)}
 @media(max-width:700px){
  nav{gap:8px;padding:7px 10px;min-height:58px}.nav-brand{margin-right:2px}.nav-brand img{width:34px;height:34px}.nav-links{gap:6px 10px;font-size:.66rem;letter-spacing:.02em}
  .hero{padding-top:82px}
@@ -280,6 +280,61 @@ footer{padding-top:68px;padding-bottom:30px}
  .facts{gap:14px;margin:24px 0}
 }
 
+
+/* Professional refresh: deep blue-green, soft ivory and restrained teal accents */
+:root{color-scheme:dark;--page:#122D38;--page-deep:#0D2530;--ink:#EAF1EF;--muted:#B8C9C8;--accent:#8FBDB4;--paper:#F2F4EF;--paper-ink:#18323A}
+html,body,main{background:var(--page);color:var(--ink)}
+.hero{background:radial-gradient(ellipse at 50% 38%,rgba(91,145,139,.2),transparent 52%),var(--page)}
+nav{background:rgba(13,37,48,.94);border-bottom-color:rgba(220,239,233,.13)}
+.btn-ghost{border-color:var(--accent);color:var(--ink)}
+.btn-ghost:hover{background:rgba(143,189,180,.12)}
+.tile{border-color:rgba(220,239,233,.18)}
+.row:nth-child(2) .tile{background:#1B3B46}
+.about{background:var(--page)}
+.light{background:var(--paper);color:var(--paper-ink)}
+.light .lead{color:#52686B}
+.light .item{border-bottom-color:rgba(24,50,58,.16)}
+.dark-sheet{background:var(--page-deep);color:var(--ink)}
+.card{background:#153440;border-color:rgba(185,218,208,.36)}
+.box{background:linear-gradient(145deg,#244854,#183641)}
+.box:last-child{background:linear-gradient(135deg,#315F61,#24434C)}
+.owner{border-color:rgba(185,218,208,.28)}
+.record-card{background:#173743;border-color:rgba(185,218,208,.25);color:var(--ink)}
+#certificates .record-card{background:#E8EEE8;color:#18323A;border-color:rgba(24,50,58,.14)}
+.record-meta small{color:inherit;opacity:.68}
+/* tighter typography and spacing for quick scanning */
+h2{font-size:clamp(2rem,5.2vw,4.6rem);letter-spacing:-.035em}
+.light h2{margin-bottom:clamp(28px,4vw,54px)}
+.light{padding-top:clamp(48px,6vw,76px);padding-bottom:clamp(54px,7vw,88px)}
+.dark-sheet{padding-top:clamp(48px,6vw,76px);padding-bottom:44px}
+.section{padding-top:64px;padding-bottom:40px}
+.lead{margin:12px auto 24px;font-size:.94rem}
+.item{padding:clamp(18px,2.2vw,28px) 0}
+.num{font-size:clamp(2.2rem,5vw,4.6rem)}
+.facts{gap:18px;margin:28px 0}
+.reveal{font-size:clamp(.94rem,1.35vw,1.12rem);margin-top:26px}
+.info{gap:24px}
+.stack{margin-top:28px}
+.record-grid{gap:12px;margin-top:20px}
+.record-card{border-radius:14px}
+/* Experience and achievements share one compact row */
+.career-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(22px,3vw,42px);align-items:start;background:var(--page-deep);padding-top:clamp(46px,6vw,72px);padding-bottom:clamp(46px,6vw,72px)}
+.career-panel{min-width:0}
+.career-panel h2{text-align:left;font-size:clamp(1.8rem,3.4vw,3.2rem);margin-bottom:18px}
+.career-panel .lead{margin:0 0 18px;text-align:left}
+.experience-list{list-style:none;display:grid;gap:13px}
+.experience-list li{padding:0 0 13px 15px;border-bottom:1px solid rgba(185,218,208,.18);border-left:2px solid var(--accent)}
+.experience-list li:last-child{border-bottom:0}
+.experience-type{display:block;color:#9FC8BE;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:3px}
+.experience-list strong{font-size:.98rem;font-weight:600;line-height:1.3}
+.experience-list p{font-size:.82rem;line-height:1.55;color:#C3D2D0;margin-top:4px}
+#achievements .record-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#achievements .record-empty{padding:18px;border:1px dashed rgba(185,218,208,.28);border-radius:14px;color:#B8C9C8;font-size:.82rem}
+#contact.dark-sheet{background:#0C0C0C}
+#contact h2.hero-heading{background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media(max-width:760px){.career-grid{grid-template-columns:1fr;gap:34px}.career-panel h2{text-align:center}#achievements .record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.career-grid{padding-top:38px;padding-bottom:38px}.experience-list p{font-size:.78rem}.tagline{font-size:.62rem;max-width:132px}}
+
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -350,40 +405,23 @@ footer{padding-top:68px;padding-bottom:30px}
   <div class="record-grid" id="certificateGrid"></div><p class="record-empty" id="certificateEmpty">Certificates will appear here as they are added.</p><button class="btn btn-ghost show-more" id="certificateShowMore" hidden>Show More</button>
 </section>
 
-<section class="dark-sheet pad portfolio-records" id="achievements">
-  <h2 class="hero-heading">Achievements</h2><p class="lead">A visual record of milestones, events and accomplishments.</p>
-  <div class="record-grid" id="achievementGrid"></div><p class="record-empty" id="achievementEmpty">Achievement photos and details will appear here as they are added.</p>
-</section>
-
-<section class="dark-sheet pad" id="experience">
+<div class="career-grid pad" aria-label="Experience and achievements">
+<section class="career-panel" id="experience">
   <h2 class="hero-heading fade">Experience</h2>
-  <div class="stack">
-    <div class="slot"><article class="card" style="--i:0">
-      <div class="card-top"><span class="num">01</span><div><small>Academic</small><h3>Lab &amp; presentation work</h3></div></div>
-      <div class="tiles">
-        <div class="box"><strong>Buffers &amp; pH</strong><p>Solution preparation, pH measurement and buffer solution preparation.</p></div>
-        <div class="box"><strong>Benedict&rsquo;s test</strong><p>Worked in a six-member team to detect reducing sugars.</p></div>
-        <div class="box"><strong>English presentation</strong><p>&ldquo;Motivation in Human Life and Success&rdquo;, a five-member presentation that received positive feedback.</p></div>
-      </div>
-    </article></div>
-    <div class="slot"><article class="card" style="--i:1">
-      <div class="card-top"><span class="num">02</span><div><small>Leadership</small><h3>Clubs &amp; campus life</h3></div></div>
-      <div class="tiles">
-        <div class="box"><strong>Departmental Ambassador</strong><p>GSTU Science Club, for Halogen 2.0, a national science fest.</p></div>
-        <div class="box"><strong>~20 people</strong><p>Helped engage them in the event and represented my department.</p></div>
-        <div class="box"><strong>Debating Society</strong><p>Member of GSTU Debating Society.</p></div>
-      </div>
-    </article></div>
-    <div class="slot"><article class="card" style="--i:2">
-      <div class="card-top"><span class="num">03</span><div><small>Recognition</small><h3>Achievements &amp; training</h3></div></div>
-      <div class="tiles">
-        <div class="box"><strong>Treasure Hunt Finalist</strong><p>Qualified for the final round among 40 teams, GSTU Science Club.</p></div>
-        <div class="box"><strong>Computer &amp; MS Office</strong><p>Basic training, SOS Youth Village-cum-Training Centre, Bagerhat. 25 December 2022.</p></div>
-      </div>
-    </article></div>
-  </div>
+  <ul class="experience-list">
+    <li><span class="experience-type">Academic</span><strong>Laboratory &amp; presentation work</strong><p>Solution and buffer preparation, pH measurement, and Benedict&rsquo;s test in a six-member team. Delivered a five-member English presentation on &ldquo;Motivation in Human Life and Success&rdquo; and received positive feedback.</p></li>
+    <li><span class="experience-type">Leadership</span><strong>Departmental Ambassador — HALOGEN 2.0</strong><p>Represented the department at GSTU Science Club&rsquo;s national science fest and helped engage around 20 participants.</p></li>
+    <li><span class="experience-type">Campus</span><strong>Clubs &amp; student activities</strong><p>Member of GSTU Science Club and Debating Society; participates in debate sessions and current-affairs discussions.</p></li>
+    <li><span class="experience-type">Training</span><strong>Computer &amp; MS Office</strong><p>Completed Basic Computer and Microsoft Office training at SOS Youth Village-cum-Training Centre, Bagerhat (2022).</p></li>
+  </ul>
 </section>
-
+<section class="career-panel" id="achievements">
+  <h2 class="hero-heading fade">Achievements</h2>
+  <p class="lead">Selected milestones and recognitions.</p>
+  <div class="record-grid" id="achievementGrid"></div>
+  <p class="record-empty" id="achievementEmpty">Achievement photos and details will appear here as they are added.</p>
+</section>
+</div>
 
 <section class="light pad" style="margin-top:60px">
   <h2>Journey</h2>
