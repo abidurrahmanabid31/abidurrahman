@@ -20,9 +20,29 @@
 dialog{border:0;border-radius:16px;padding:18px;max-width:min(92vw,900px);max-height:90vh;margin:auto;background:#fffdf7}dialog::backdrop{background:rgba(10,15,12,.82)}dialog img{max-height:75vh;max-width:100%;object-fit:contain;margin:auto}dialog p{text-align:center;color:var(--muted);padding:12px}dialog form{text-align:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:25px;padding-top:55px}.hero-art{min-height:230px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hobby-grid{grid-template-columns:1fr 1fr}.book-layout,.leisure-grid,.thoughts{grid-template-columns:1fr}.book-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}.book-object{width:min(100%,145px)}.section-head{display:block}.section-intro{margin-top:12px}.links{font-size:.7rem;gap:8px 12px}}
 @media(max-width:480px){.wrap{width:calc(100% - 28px)}.nav{padding:8px 10px}.brand{font-size:.75rem}.brand img{width:32px;height:32px}.links{max-width:72%;justify-content:flex-end;font-size:.64rem;gap:6px 9px}.hobby-grid{grid-template-columns:1fr}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.book-object{width:min(100%,135px)}.shelf-head{align-items:start;flex-direction:column}.book-detail-inner{grid-template-columns:1fr}.book-detail img{max-width:150px;margin:auto}.hero h1{font-size:3.25rem}.section{padding:48px 0}}
+
+/* Three side-by-side category bookshelves; two books on every row */
+.bookshelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.bookshelf{min-width:0;padding:18px 14px 16px;border-radius:15px}
+.shelf-head{display:block;margin-bottom:18px;min-height:92px}
+.shelf-head h3{font-size:clamp(1.25rem,1.65vw,1.8rem);line-height:1.15;overflow-wrap:anywhere}
+.shelf-head p{font-size:.7rem;line-height:1.45}
+.shelf-count{display:inline-block;margin-top:8px;font-size:.62rem}
+.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px;padding:4px 2px 0}
+.book-object{width:min(100%,112px);margin-bottom:10px}
+.book-card strong{font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}
+.book-card small{font-size:.68rem;line-height:1.4;overflow-wrap:anywhere}
+.shelf-rail{margin-top:14px;height:10px}
+.book-toggle{display:block;margin:20px auto 0;border:1px solid var(--shelf-accent);border-radius:99px;background:transparent;color:var(--shelf-accent);padding:9px 17px;cursor:pointer;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase}
+.book-toggle:hover{background:var(--shelf-accent);color:#fff}
+.brand img{width:30px;height:30px;border-radius:7px}
+.brand-fallback{display:none;place-items:center;width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#6c8068,#7e6048);color:white;font-size:.68rem;font-weight:700}
+@media(max-width:900px){.bookshelves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bookshelves{grid-template-columns:1fr;gap:20px}.shelf-head{min-height:0}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.book-object{width:min(100%,138px)}.book-card strong{font-size:.86rem}.book-card small{font-size:.74rem}}
+
 </style>
 </head><body>
-<nav class="nav"><a class="brand" href="index.html"><img src="My-personal-logo.png" alt="Abidur Rahman logo"><span>ABIDUR RAHMAN</span></a><div class="links"><a href="index.html">Professional Home</a><a href="#photos">Photos</a><a href="#hobbies">Hobbies</a><a href="#books">Books</a><a href="#leisure">Leisure</a><a href="#thoughts">Thoughts</a></div></nav>
+<nav class="nav"><a class="brand" href="index.html"><img src="./My-personal-logo.png" alt="Abidur Rahman logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="brand-fallback" aria-hidden="true">AR</span><span>ABIDUR RAHMAN</span></a><div class="links"><a href="index.html">Professional Home</a><a href="#photos">Photos</a><a href="#hobbies">Hobbies</a><a href="#books">Books</a><a href="#leisure">Leisure</a><a href="#thoughts">Thoughts</a></div></nav>
 <main>
 <section class="hero wrap"><div><div class="eyebrow">A little beyond the portfolio</div><h1>Know more<br>about Abidur.</h1><p>A personal corner for the things I enjoy, the moments I capture, the books I explore, and the ideas that stay with me.</p></div><div class="hero-art" aria-label="Personal journal visual"><div class="hero-monogram">AR</div><div class="hero-note">Curious by nature · Always learning</div></div></section>
 <section class="section wrap" id="photos"><div class="section-head"><div><div class="eyebrow section-kicker">Collected moments</div><h2>My Photos</h2></div><p class="section-intro">A small collection of moments seen through my own lens. More photographs will find their place here over time.</p></div><div class="gallery" id="gallery"></div><div class="empty" id="empty">New photos are coming soon.</div><button class="show-more" id="showMore" hidden>Show More</button></section>

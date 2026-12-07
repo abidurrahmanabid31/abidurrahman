@@ -168,6 +168,14 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 @media(max-width:760px){.record-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.record-meta{padding:11px}.record-meta strong{font-size:.9rem}.skill-item{gap:12px}.open-hint{font-size:.65rem}}
 @media(max-width:480px){.record-grid{grid-template-columns:1fr}.record-thumb{aspect-ratio:16/9}.drawer-inner{padding:32px 20px}}
 
+
+/* Refined compact logo and hero profile actions */
+.nav-brand img{width:34px;height:34px;object-fit:contain;border-radius:7px}
+.brand-fallback{display:none;place-items:center;width:34px;height:34px;border-radius:7px;background:linear-gradient(135deg,#b600a8,#7621b0);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.03em}
+.hero-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hero-actions .btn{min-width:150px;text-align:center}
+@media(max-width:700px){.nav-brand img,.brand-fallback{width:29px;height:29px}.hero-actions{gap:8px}.hero-actions .btn{min-width:132px;padding:10px 16px;font-size:.78rem}}
+
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -176,7 +184,7 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
 
 <header class="hero">
   <nav class="fade" style="--y:-20px" aria-label="Main">
-    <a class="nav-brand" href="index.html" aria-label="Abidur Rahman home"><img src="My-personal-logo.png" alt="Abidur Rahman logo"></a>
+    <a class="nav-brand" href="index.html" aria-label="Abidur Rahman home"><img src="./My-personal-logo.png" alt="Abidur Rahman logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="brand-fallback" aria-hidden="true">AR</span></a>
     <div class="nav-links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#achievements">Achievements</a><a href="#experience">Experience</a><a href="personal.html">Know More</a><a href="#contact">Contact</a></div>
   </nav>
   <div class="title-wrap"><h1 class="hero-heading fade" style="--y:40px;--d:.15s">Hi, i&rsquo;m abidur</h1></div>
@@ -185,7 +193,7 @@ footer p{font-weight:300;opacity:.7;line-height:1.7;overflow-wrap:anywhere}
   </div></div>
   <div class="hero-bottom pad">
     <p class="tagline fade" style="--y:20px;--d:.35s">A biochemistry &amp; molecular biology student, curious in the lab and active on campus</p>
-    <div class="fade" style="--y:20px;--d:.5s"><a class="btn btn-fill" href="#contact">Contact Me</a></div>
+    <div class="hero-actions fade" style="--y:20px;--d:.5s"><a class="btn btn-fill" href="personal.html">Personal Profile</a><a class="btn btn-fill" href="#contact">Contact Me</a></div>
   </div>
 </header>
 
