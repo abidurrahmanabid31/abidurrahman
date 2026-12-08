@@ -335,6 +335,35 @@ h2{font-size:clamp(2rem,5.2vw,4.6rem);letter-spacing:-.035em}
 @media(max-width:760px){.career-grid{grid-template-columns:1fr;gap:34px}.career-panel h2{text-align:center}#achievements .record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.career-grid{padding-top:38px;padding-bottom:38px}.experience-list p{font-size:.78rem}.tagline{font-size:.62rem;max-width:132px}}
 
+
+/* Skills: compact two-column grouping */
+.skills-columns{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;max-width:1120px;margin:28px auto 0;align-items:start}
+.skill-column{background:#fff;border:1px solid rgba(20,50,55,.12);border-radius:16px;padding:20px 22px;box-shadow:0 8px 24px rgba(20,45,50,.05)}
+.skill-column>h3{font-size:1rem;color:#23434a;margin:0 0 10px;letter-spacing:.04em}
+.skill-column .skill-list{max-width:none;margin:0}
+.skill-column .skill-item{padding:12px 0;gap:12px}
+.skill-column .skill-item:last-child{border-bottom:0}
+.skill-column .skill-open{color:#20363b}
+.skill-note{font-size:.82rem;line-height:1.6;color:#66777a;margin:12px 0 0;padding-top:12px;border-top:1px solid #e5ebe8}
+/* Achievement list shares the concise editorial style of Experience, without cards */
+.achievement-list{list-style:none;display:grid;gap:0;margin:12px 0 0;padding:0}
+.achievement-item{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid rgba(185,218,208,.18);cursor:pointer}
+.achievement-item:last-child{border-bottom:0}
+.achievement-number{font-size:.72rem;color:#9FC8BE;letter-spacing:.08em;padding-top:2px}
+.achievement-content strong{display:block;font-size:.92rem;line-height:1.35;color:#f3f5f1;font-weight:600}
+.achievement-content p{font-size:.79rem;line-height:1.5;color:#C3D2D0;margin:4px 0}
+.achievement-content small{font-size:.68rem;color:#9FC8BE;letter-spacing:.04em}
+.achievement-item:hover .achievement-content strong{color:#a9d2c7}
+/* Certificates: five compact columns, two rows visible initially */
+#certificates .record-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px auto 0}
+#certificates .record-card{border-radius:11px}
+#certificates .record-pdf-preview{height:125px}
+#certificates .record-meta{padding:8px 9px 10px}
+#certificates .record-meta strong{font-size:.76rem;line-height:1.3}
+#certificates .record-meta small{font-size:.66rem;margin-top:4px}
+@media(max-width:900px){#certificates .record-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.skills-columns{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){#certificates .record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-columns{grid-template-columns:1fr}.achievement-content strong{font-size:.86rem}}
+
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -390,14 +419,18 @@ h2{font-size:clamp(2rem,5.2vw,4.6rem);letter-spacing:-.035em}
 
 <section class="light pad" id="skills">
   <h2>Skills</h2>
-  <p class="lead dark-lead">Select a skill to explore how I have developed it, the context in which I have practised it, and supporting evidence.</p>
-  <ol class="list skill-list">
-    <li class="item skill-item fade"><span class="num">01</span><button class="skill-open" data-skill="0"><span><h3>Laboratory Techniques</h3><p>Solution preparation, pH measurement, buffer preparation and Benedict&rsquo;s test practised in undergraduate lab sessions.</p></span><span class="open-hint">Explore ↗</span></button></li>
-    <li class="item skill-item fade"><span class="num">02</span><button class="skill-open" data-skill="1"><span><h3>Lab Report Writing</h3><p>Documenting experimental procedures, observations, results and scientific interpretation in practical reports.</p></span><span class="open-hint">Explore ↗</span></button></li>
-    <li class="item skill-item fade"><span class="num">03</span><button class="skill-open" data-skill="2"><span><h3>Microsoft Word</h3><p>Document formatting, page layout, tables, images, Styles and automatic Table of Contents.</p></span><span class="open-hint">Explore ↗</span></button></li>
-    <li class="item skill-item fade"><span class="num">04</span><button class="skill-open" data-skill="3"><span><h3>Excel &amp; PowerPoint</h3><p>Data entry, cell formatting, common formulas, presentation layouts, SmartArt and transitions.</p></span><span class="open-hint">Explore ↗</span></button></li>
-    <li class="item skill-item fade"><span class="num">05</span><button class="skill-open" data-skill="4"><span><h3>Communication &amp; Teamwork</h3><p>Group presentations, debating, student-club coordination, participant engagement and departmental representation.</p></span><span class="open-hint">Explore ↗</span></button></li>
-  </ol>
+  <p class="lead dark-lead">A combination of practical technical abilities and interpersonal strengths developed through coursework and campus activities.</p>
+  <div class="skills-columns">
+    <div class="skill-column hard-skills"><h3>Hard Skills</h3><ol class="list skill-list">
+      <li class="item skill-item fade"><span class="num">01</span><button class="skill-open" data-skill="0"><span><h3>Laboratory Techniques</h3><p>Solution preparation, pH measurement, buffer preparation and Benedict’s test.</p></span><span class="open-hint">Explore ↗</span></button></li>
+      <li class="item skill-item fade"><span class="num">02</span><button class="skill-open" data-skill="1"><span><h3>Lab Report Writing</h3><p>Documenting procedures, observations, results and scientific interpretation.</p></span><span class="open-hint">Explore ↗</span></button></li>
+      <li class="item skill-item fade"><span class="num">03</span><button class="skill-open" data-skill="2"><span><h3>Microsoft Word</h3><p>Document formatting, page layout, Styles and automatic Table of Contents.</p></span><span class="open-hint">Explore ↗</span></button></li>
+      <li class="item skill-item fade"><span class="num">04</span><button class="skill-open" data-skill="3"><span><h3>Excel &amp; PowerPoint</h3><p>Common formulas, data formatting, SmartArt and presentation design.</p></span><span class="open-hint">Explore ↗</span></button></li>
+    </ol></div>
+    <div class="skill-column soft-skills"><h3>Soft Skills</h3><ol class="list skill-list">
+      <li class="item skill-item fade"><span class="num">01</span><button class="skill-open" data-skill="4"><span><h3>Communication &amp; Teamwork</h3><p>Group presentations, debating, student-club coordination and participant engagement.</p></span><span class="open-hint">Explore ↗</span></button></li>
+    </ol><p class="skill-note">Practised through academic presentations, debating activities and departmental representation.</p></div>
+  </div>
 </section>
 
 <section class="light pad portfolio-records" id="certificates">
@@ -415,11 +448,10 @@ h2{font-size:clamp(2rem,5.2vw,4.6rem);letter-spacing:-.035em}
     <li><span class="experience-type">Training</span><strong>Computer &amp; MS Office</strong><p>Completed Basic Computer and Microsoft Office training at SOS Youth Village-cum-Training Centre, Bagerhat (2022).</p></li>
   </ul>
 </section>
-<section class="career-panel" id="achievements">
+<section class="career-panel achievement-panel" id="achievements">
   <h2 class="hero-heading fade">Achievements</h2>
-  <p class="lead">Selected milestones and recognitions.</p>
-  <div class="record-grid" id="achievementGrid"></div>
-  <p class="record-empty" id="achievementEmpty">Achievement photos and details will appear here as they are added.</p>
+  <ul class="achievement-list" id="achievementGrid"></ul>
+  <p class="record-empty" id="achievementEmpty" hidden>No achievements added yet.</p>
 </section>
 </div>
 
@@ -444,6 +476,7 @@ h2{font-size:clamp(2rem,5.2vw,4.6rem);letter-spacing:-.035em}
   <div class="contacts">
     <a class="btn btn-fill" href="mailto:abidurrahmanabid31@gmail.com">Email Me</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/abidurrahmanabid31" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn-ghost" href="personal.html">Personal Profile</a>
   </div>
   <p>abidurrahmanabid31@gmail.com<br>Gopalganj, Bangladesh</p>
   <p style="margin-top:48px;font-size:.85rem">&copy; 2026 Abidur Rahman</p>
@@ -472,7 +505,9 @@ const CERTIFICATES = [
  {title:"Treasure Hunt 2026 Finalist — GSTU Science Club", date:"05 May, 2026", issuer:"GSTU Science Club", details:"I earned this certificate by advancing as a finalist across stages of \"Treasure Hunt 2026,\" organized by the GSTU Science Club, through teamwork, logical reasoning, and quick decision-making. I learned valuable lessons in problem-solving under pressure, strategic thinking, and collaborating with an adventurous spirit. It is important as tangible evidence of analytical thinking and teamwork in my experience and profile.", media:["certificates/Treasure-Hunt-2026-Finalist.pdf"]}
 ];
 const ACHIEVEMENTS = [
- // Example: {title:"Achievement title", date:"DD Month YYYY", details:"What happened, your role and why it matters.", media:["achievements/example.jpg"]}
+ {title:"Zila Parishad Merit Scholarship & Crest Award",date:"Recognition for public university admission",issuer:"Zila Parishad, Bagerhat",details:"Awarded an honorary crest and financial scholarship by Zila Parishad, Bagerhat, in recognition of securing admission to a public university.",media:[]},
+ {title:"Freshers’ Debating Competition 2025",date:"2025 · 8th place among 42 teams",issuer:"GSTU Debating activities",details:"Secured 8th place among 42 teams, reaching the quarterfinals.",media:[]},
+ {title:"Treasure Hunt Competition Finalist",date:"GSTU Science Club",issuer:"GSTU Science Club",details:"Qualified for the final round among 40 teams in a Science Club competition at GSTU.",media:[]}
 ];
 function openDetail(kind,title,date,details,media){
  const d=document.getElementById('detailDrawer');
@@ -492,8 +527,11 @@ function renderRecords(items,gridId,emptyId,kind,initialLimit=Infinity,moreButto
  const meta=document.createElement('span');meta.className='record-meta';const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.date||'Date to be added';meta.append(strong,small);b.append(meta);b.addEventListener('click',()=>openDetail(kind,item.title,item.date,(item.issuer?'Issuing organization: '+item.issuer+'\\n\\n':'')+(item.details||''),item.media));grid.append(b);});
  if(moreButtonId){const more=document.getElementById(moreButtonId);let expanded=false;more.hidden=items.length<=initialLimit;more.textContent='Show More';more.addEventListener('click',()=>{expanded=!expanded;grid.querySelectorAll('.record-card').forEach((card,index)=>{card.hidden=!expanded && index>=initialLimit;});more.textContent=expanded?'Show Less':'Show More';if(!expanded)grid.scrollIntoView({behavior:'smooth',block:'start'});});}
 }
-renderRecords(CERTIFICATES,'certificateGrid','certificateEmpty','Certificate',6,'certificateShowMore');
-renderRecords(ACHIEVEMENTS,'achievementGrid','achievementEmpty','Achievement');
+renderRecords(CERTIFICATES,'certificateGrid','certificateEmpty','Certificate',10,'certificateShowMore');
+(function renderAchievements(){
+ const list=document.getElementById('achievementGrid');
+ ACHIEVEMENTS.forEach((item,index)=>{const li=document.createElement('li');li.className='achievement-item';const number=document.createElement('span');number.className='achievement-number';number.textContent=String(index+1).padStart(2,'0');const content=document.createElement('div');content.className='achievement-content';const title=document.createElement('strong');title.textContent=item.title;const detail=document.createElement('p');detail.textContent=item.details;const meta=document.createElement('small');meta.textContent=item.date;content.append(title,detail,meta);li.append(number,content);li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-label','View achievement: '+item.title);li.addEventListener('click',()=>openDetail('Achievement',item.title,item.date,(item.issuer?'Issuing organization: '+item.issuer+'\n\n':'')+item.details,item.media));li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click()}});list.append(li)});
+})();
 document.querySelectorAll('.skill-open').forEach(btn=>btn.addEventListener('click',()=>{const x=SKILL_DETAILS[Number(btn.dataset.skill)];openDetail('Skill',x.title,'',`How I developed it:\n${x.how}\n\nWhere I developed it:\n${x.where}\n\nDetails:\n${x.details}`,x.media);}));
 document.querySelector('.drawer-close').addEventListener('click',()=>document.getElementById('detailDrawer').close());
 document.getElementById('detailDrawer').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
