@@ -56,9 +56,77 @@ dialog{border:0;border-radius:16px;padding:18px;max-width:min(92vw,900px);max-he
 .book-detail [data-rating-row]{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:99px;background:#e7eee6;color:#314f43;font-weight:600}
 .book-detail [data-rating-row] span:last-child{font-size:.78rem;color:#62746a}
 
+
+/* Mobile-first comfort pass: desktop layout above this breakpoint is preserved. */
+.mobile-nav-toggle{display:none}
+@media(max-width:760px){
+  html{scroll-padding-top:76px}body{font-size:16px;line-height:1.65}
+  .nav{min-height:62px;padding:8px 14px;gap:10px}
+  .brand{font-size:.88rem;gap:9px;white-space:nowrap}
+  .brand img,.brand-fallback{width:36px;height:36px;flex:0 0 36px}
+  .mobile-nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:44px;flex:0 0 46px;border:1px solid #d6d8cb;border-radius:12px;background:#fffdf7;padding:10px;cursor:pointer;z-index:1002}
+  .mobile-nav-toggle span{display:block;height:2px;width:100%;background:#27332d;border-radius:2px}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;max-width:none!important;padding:10px 14px 16px;background:rgba(247,244,235,.98);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(41,48,38,.12);flex-direction:column;align-items:stretch;gap:4px;max-height:calc(100svh - 70px);overflow:auto;font-size:1rem}
+  .nav.menu-open .links{display:flex}
+  .links a{display:flex;align-items:center;min-height:48px;padding:10px 13px;border-radius:10px;font-size:.98rem}
+  .links a:active{background:#e9eadf}
+  .wrap{width:calc(100% - 36px)}
+  .hero{grid-template-columns:1fr;gap:18px;padding:42px 0 34px;align-items:center}
+  .hero>div:first-child{order:1;text-align:left}
+  .hero-art{order:2;width:min(100%,390px);height:clamp(300px,86vw,390px);min-height:0;margin:0 auto;border-radius:34% 34% 18px 18px}
+  .hero-photo{object-fit:contain;object-position:center bottom}
+  .hero h1{font-size:clamp(2.5rem,10vw,3.6rem);line-height:1.03;letter-spacing:-.04em;margin:8px 0 14px}
+  .hero p{font-size:1.02rem;line-height:1.7;max-width:58ch;margin:0}
+  .eyebrow{font-size:.76rem;letter-spacing:.16em}
+  .hero-note{font-size:.78rem;padding:9px 12px}
+  .section{padding:52px 0}
+  .section-head{display:block;margin-bottom:22px}
+  .section-head h2{font-size:clamp(2rem,8vw,2.7rem);line-height:1.12;margin:5px 0 10px}
+  .section-intro{font-size:.98rem;line-height:1.7;margin:12px 0 0;max-width:62ch}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gallery img,.gallery-item{border-radius:13px}
+  .hobby-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .hobby{padding:18px 15px;min-height:0}
+  .hobby .number{font-size:1.15rem}.hobby h3{font-size:1rem;line-height:1.35}.hobby p{font-size:.9rem;line-height:1.6}
+  .bookshelves{grid-template-columns:1fr;gap:18px}
+  .bookshelf{padding:20px 17px 18px;border-radius:17px}
+  .shelf-head{min-height:0;margin-bottom:16px;display:block}
+  .shelf-head h3{font-size:1.45rem;line-height:1.2}
+  .shelf-head p{font-size:.88rem;line-height:1.5}
+  .shelf-count{font-size:.72rem}
+  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .book-object{width:min(100%,160px);margin-bottom:10px}
+  .book-card strong{font-size:.94rem;line-height:1.4}
+  .book-card small{font-size:.82rem;line-height:1.45}
+  .books-toggle{min-height:46px;min-width:160px;font-size:.82rem;padding:11px 22px}
+  .movie-tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .movie-filter{min-height:42px;padding:9px 13px;font-size:.82rem}
+  .movie-count{font-size:.8rem}
+  .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .movie-poster{height:auto;aspect-ratio:2/3;object-fit:cover}
+  .movie-meta{padding:11px 10px}
+  .movie-meta h3{font-size:.9rem;line-height:1.35}
+  .movie-meta p,.movie-meta small{font-size:.78rem;line-height:1.45}
+  .movie-toggle,.show-more{min-height:46px;min-width:150px;padding:11px 20px;font-size:.82rem}
+  .series-list{grid-template-columns:1fr;gap:8px}
+  .leisure-grid,.thoughts,.book-layout{grid-template-columns:1fr;gap:12px}
+  .leisure-card,.thought-card{padding:18px;font-size:.96rem}
+  .section p,.section li{font-size:.96rem;line-height:1.7}
+  footer{padding:42px 0}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 30px)}
+  .hero{padding-top:34px}.hero h1{font-size:clamp(2.25rem,9.8vw,2.9rem)}
+  .hero-art{height:310px}
+  .hobby-grid{grid-template-columns:1fr}
+  .book-grid{gap:20px 12px}.book-object{width:min(100%,145px)}
+  .movie-grid{gap:12px 10px}.movie-meta h3{font-size:.84rem}
+  .movie-filter{font-size:.76rem;padding:8px 10px}
+}
+
 </style>
 </head><body>
-<nav class="nav"><a class="brand" href="index.html"><img src="./My-personal-logo.png" alt="Abidur Rahman logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="brand-fallback" aria-hidden="true">AR</span><span>ABIDUR RAHMAN</span></a><div class="links"><a href="index.html">Professional Home</a><a href="#photos">Photos</a><a href="#hobbies">Hobbies</a><a href="#books">Books</a><a href="#movies">Movies</a><a href="#leisure">Leisure</a><a href="#thoughts">Thoughts</a></div></nav>
+<nav class="nav"><a class="brand" href="index.html"><img src="./My-personal-logo.png" alt="Abidur Rahman logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="brand-fallback" aria-hidden="true">AR</span><span>ABIDUR RAHMAN</span></a><div class="links" id="personalNavLinks"><a href="index.html">Professional Home</a><a href="#photos">Photos</a><a href="#hobbies">Hobbies</a><a href="#books">Books</a><a href="#movies">Movies</a><a href="#leisure">Leisure</a><a href="#thoughts">Thoughts</a></div><button class="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="personalNavLinks"><span></span><span></span><span></span></button></nav>
 <main>
 <section class="hero wrap"><div><div class="eyebrow">A little beyond the portfolio</div><h1>Know more<br>about Abidur.</h1><p>A personal corner for the things I enjoy, the moments I capture, the books I explore, and the ideas that stay with me.</p></div><div class="hero-art" aria-label="Portrait of Abidur Rahman"><img class="hero-photo" src="./images/Abidur_no_background.png" alt="Abidur Rahman"/><div class="hero-note">Curious by nature · Always learning</div></div></section>
 <section class="section wrap" id="photos"><div class="section-head"><div><div class="eyebrow section-kicker">Collected moments</div><h2>My Photos</h2></div><p class="section-intro">A small collection of moments seen through my own lens. More photographs will find their place here over time.</p></div><div class="gallery" id="gallery"></div><div class="empty" id="empty">New photos are coming soon.</div><button class="show-more" id="showMore" hidden>Show More</button></section>
@@ -153,4 +221,8 @@ function renderBooks(){bookshelves.innerHTML='';BOOK_CATEGORIES.forEach(category
 booksToggle.addEventListener('click',()=>{booksExpanded=!booksExpanded;bookshelves.querySelectorAll('.book-card').forEach(card=>{card.hidden=!booksExpanded&&Number(card.dataset.bookIndex)>=6});booksToggle.textContent=booksExpanded?'Show Less':'Show More';booksToggle.setAttribute('aria-expanded',String(booksExpanded));if(!booksExpanded)$('#books').scrollIntoView({behavior:'smooth',block:'start'})});
 renderBooks();
 $('#bookViewer').addEventListener('click',e=>{if(e.target===$('#bookViewer'))$('#bookViewer').close()});
-</script></body></html>
+</script><script>
+// Accessible mobile navigation for the personal page.
+(()=>{const nav=document.querySelector('.nav');const toggle=nav?.querySelector('.mobile-nav-toggle');const links=nav?.querySelector('.links');if(!nav||!toggle||!links)return;const close=()=>{nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu')};toggle.addEventListener('click',()=>{const open=nav.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
+</script>
+</body></html>
